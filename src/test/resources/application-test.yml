@@ -1,0 +1,18 @@
+DB_URL: reemplazada-por-testcontainers
+DB_USER: test
+DB_PASSWORD: test
+SMTP_HOST: localhost
+SMTP_PORT: 1025
+JWT_SECRET: secreto-de-pruebas-0123456789abcdef-xyz
+RECIBOS_CARPETA: ./target/recibos-test
+API_URL_PUBLICA: http://localhost:8080/api
+RECIBOS_SECRETO: firma-de-pruebas-0123456789abcdef
+CORS_ORIGENES: http://localhost:5000
+CORREO_REMITENTE: pruebas@simco.pe
+RASTREO_CLAVE: clave-pruebas
+LIMITE_POR_MINUTO: 100000
+
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
+    clean-disabled: false

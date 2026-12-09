@@ -1,0 +1,16 @@
+target/
+.env
+data/
+*.log
+.idea/
+.vscode/
+*.iml
+
+# Extra
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.DS_Store
+Thumbs.db

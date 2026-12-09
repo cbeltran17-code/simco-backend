@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: simco-backend
+  profiles:
+    default: dev
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      # Por encima de los 5 MB del negocio para respetar el orden de validación del §5.
+      max-file-size: 10MB
+      max-request-size: 11MB
+  mail:
+    host: ${SMTP_HOST}
+    port: ${SMTP_PORT}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+simco:
+  jwt:
+    secreto: ${JWT_SECRET}
+    expiracion: ${JWT_EXPIRACION:8h}
+  recibos:
+    carpeta: ${RECIBOS_CARPETA}
+    url-publica: ${API_URL_PUBLICA}
+    secreto-firma: ${RECIBOS_SECRETO}
+    vigencia-url: 10m
+  cors-origenes: ${CORS_ORIGENES}
+  correo:
+    remitente: ${CORREO_REMITENTE}
+  limite-por-minuto: ${LIMITE_POR_MINUTO:60}
+  rastreo:
+    clave: ${RASTREO_CLAVE}
+
+logging:
+  level:
+    # Sus mensajes incluyen valores de columnas (DNI, correo).
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: "OFF"

@@ -1,0 +1,19 @@
+# Valores por defecto SOLO para desarrollo. En otros perfiles las variables son obligatorias.
+DB_URL: jdbc:postgresql://localhost:5433/simco
+DB_USER: simco
+DB_PASSWORD: simco_dev
+SMTP_HOST: localhost
+SMTP_PORT: 1025
+JWT_SECRET: solo-desarrollo-cambiar-0123456789abcdef
+RECIBOS_CARPETA: ./data/recibos
+API_URL_PUBLICA: http://localhost:8080/api
+RECIBOS_SECRETO: solo-desarrollo-firma-de-recibos-012345
+CORS_ORIGENES: http://localhost:5000
+CORREO_REMITENTE: no-responder@simco.pe
+RASTREO_CLAVE: iphone-dev
+
+spring:
+  config:
+    import: "optional:file:.env[.properties]"
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed

@@ -1,0 +1,170 @@
+# Cambia @token por el devuelto en el login (extensión REST Client de VS Code o IntelliJ).
+@api = http://localhost:8080/api
+@token = PEGA_AQUI
+
+### Login admin
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{"email":"admin@simco.pe","password":"Admin123!"}
+
+### Login juez
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{"email":"juez@simco.pe","password":"Juez123!"}
+
+### Login org
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{"email":"org@simco.pe","password":"Org123!"}
+
+### GET /catalogos/evento
+GET {{api}}/catalogos/evento
+
+### GET /catalogos/distancias
+GET {{api}}/catalogos/distancias
+
+### GET /catalogos/modalidades
+GET {{api}}/catalogos/modalidades
+
+### GET /catalogos/categorias
+GET {{api}}/catalogos/categorias
+
+### GET /catalogos/configuracion-cupos
+GET {{api}}/catalogos/configuracion-cupos
+
+### GET /catalogos/clubes
+GET {{api}}/catalogos/clubes
+
+### GET /public/inscripciones/dni-disponible?dni=80000001
+GET {{api}}/public/inscripciones/dni-disponible?dni=80000001
+
+### GET /public/cupos
+GET {{api}}/public/cupos
+
+### POST /public/inscripciones
+POST {{api}}/public/inscripciones
+Content-Type: multipart/form-data; boundary=X
+
+--X
+Content-Disposition: form-data; name="datos"
+Content-Type: application/json
+
+{"participante":{"dni":"80000001","nombres":"Luis","apellidos":"Prueba Demo","fechaNacimiento":"1995-06-15","genero":"MASCULINO","email":"luis@correo.com","tallaCamiseta":"M"},"distanciaId":"d1k","modalidadId":"comp","aceptaTerminos":true}
+--X
+Content-Disposition: form-data; name="recibo"; filename="recibo.pdf"
+Content-Type: application/pdf
+
+%PDF-1.4 recibo de ejemplo
+--X--
+
+### GET /inscripciones
+GET {{api}}/inscripciones
+Authorization: Bearer {{token}}
+
+### GET /inscripciones?estado=EN_REVISION&distanciaId=d1k&modalidadId=comp&categoriaId=c16&q=lima
+GET {{api}}/inscripciones?estado=EN_REVISION&distanciaId=d1k&modalidadId=comp&categoriaId=c16&q=lima
+Authorization: Bearer {{token}}
+
+### GET /inscripciones/i06
+GET {{api}}/inscripciones/i06
+Authorization: Bearer {{token}}
+
+### POST /inscripciones
+POST {{api}}/inscripciones
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=X
+
+--X
+Content-Disposition: form-data; name="datos"
+Content-Type: application/json
+
+{"participante":{"dni":"80000002","nombres":"Luis","apellidos":"Prueba Demo","fechaNacimiento":"1995-06-15","genero":"MASCULINO","email":"luis@correo.com","tallaCamiseta":"M"},"distanciaId":"d1k","modalidadId":"comp","aceptaTerminos":true}
+--X--
+
+### PATCH /inscripciones/i11
+PATCH {{api}}/inscripciones/i11
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=X
+
+--X
+Content-Disposition: form-data; name="datos"
+Content-Type: application/json
+
+{"distanciaId":"d1k","modalidadId":"rec"}
+--X--
+
+### PUT /inscripciones/i11/recibo
+PUT {{api}}/inscripciones/i11/recibo
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=X
+
+--X
+Content-Disposition: form-data; name="recibo"; filename="recibo.pdf"
+Content-Type: application/pdf
+
+%PDF-1.4 recibo de ejemplo
+--X--
+
+### POST /inscripciones/i06/aprobar
+POST {{api}}/inscripciones/i06/aprobar
+Authorization: Bearer {{token}}
+
+### POST /inscripciones/i10/rechazar
+POST {{api}}/inscripciones/i10/rechazar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"motivo":"El recibo es ilegible."}
+
+### GET /lista-largada
+GET {{api}}/lista-largada
+Authorization: Bearer {{token}}
+
+### GET /correos
+GET {{api}}/correos
+Authorization: Bearer {{token}}
+
+### GET /correos?inscripcionId=i06
+GET {{api}}/correos?inscripcionId=i06
+Authorization: Bearer {{token}}
+
+### GET /participantes
+GET {{api}}/participantes
+Authorization: Bearer {{token}}
+
+### GET /participantes/p01
+GET {{api}}/participantes/p01
+Authorization: Bearer {{token}}
+
+### PUT /participantes/p01
+PUT {{api}}/participantes/p01
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"dni":"72341856","nombres":"Luis","apellidos":"Vargas Torres","fechaNacimiento":"2008-03-12","genero":"MASCULINO","email":"luis.p01@correo.com","tallaCamiseta":"L","clubId":"cl1"}
+
+### GET /dispositivos
+GET {{api}}/dispositivos
+Authorization: Bearer {{token}}
+
+### GET /gps/candidatos
+GET {{api}}/gps/candidatos
+Authorization: Bearer {{token}}
+
+### POST /asignaciones
+POST {{api}}/asignaciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"participanteId":"p02","dispositivoId":"gps03"}
+
+### PATCH /asignaciones/a01/liberar
+PATCH {{api}}/asignaciones/a01/liberar
+Authorization: Bearer {{token}}
+
+### GET /dashboard/resumen
+GET {{api}}/dashboard/resumen
+Authorization: Bearer {{token}}
