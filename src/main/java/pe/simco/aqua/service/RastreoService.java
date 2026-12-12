@@ -2,11 +2,14 @@ package pe.simco.aqua.service;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.time.Instant;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pe.simco.aqua.config.SimcoProperties;
+import pe.simco.aqua.domain.Coordenada;
 import pe.simco.aqua.domain.LecturaRastreo;
+import pe.simco.aqua.dto.Sprint2Dto.LecturaEntrada;
 import pe.simco.aqua.dto.PosicionDto;
 import pe.simco.aqua.exception.ApiException;
 import pe.simco.aqua.exception.CodigoError;
@@ -19,9 +22,11 @@ public class RastreoService {
     private final EventoService eventos;
     private final DispositivoGpsRepository dispositivos;
     private final PosicionRepository posiciones;
+    private final SupervisionService supervision;
 
     public RastreoService(SimcoProperties props, EventoService eventos, DispositivoGpsRepository dispositivos,
-                          PosicionRepository posiciones) {
+                          PosicionRepository posiciones, SupervisionService supervision) {
+        this.supervision = supervision;
         this.props = props;
         this.eventos = eventos;
         this.dispositivos = dispositivos;
@@ -45,6 +50,10 @@ public class RastreoService {
         }
         if (lectura.bateria() != null) dispositivo.setBateria(lectura.bateria());
         posiciones.guardar(evento, dispositivo.getId(), lectura);
+        supervision.ingerirDeRastreo(new LecturaEntrada(dispositivo.getId(),
+                new Coordenada(lectura.latitud(), lectura.longitud()),
+                lectura.registradaEn() != null ? lectura.registradaEn() : Instant.now(),
+                lectura.precision(), lectura.bateria()));
     }
 
     @Transactional(readOnly = true)

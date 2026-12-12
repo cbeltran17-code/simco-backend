@@ -52,6 +52,11 @@ public class SecurityConfig {
                         .requestMatchers("/dashboard/**").hasAnyRole("ADMIN", "JUEZ", "ORGANIZADOR")
                         .requestMatchers("/inscripciones/**", "/lista-largada", "/correos", "/participantes/**")
                         .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/dispositivos/lecturas").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/competicion", "/competicion/**")
+                        .hasAnyRole("ADMIN", "ORGANIZADOR", "JUEZ")
+                        .requestMatchers("/rutas/**", "/distancias/**", "/supervision/**", "/competicion/**", "/posiciones/**", "/alertas/**")
+                        .hasAnyRole("ADMIN", "ORGANIZADOR")
                         .requestMatchers("/dispositivos", "/gps/**", "/asignaciones/**")
                         .hasAnyRole("ADMIN", "ORGANIZADOR")
                         .anyRequest().authenticated())
@@ -76,7 +81,7 @@ public class SecurityConfig {
         var base = new DefaultBearerTokenResolver();
         return (HttpServletRequest req) -> {
             String ruta = req.getRequestURI().substring(req.getContextPath().length());
-            boolean publica = ruta.startsWith("/public/") || ruta.startsWith("/catalogos/")
+            boolean publica = ruta.startsWith("/public/") || ruta.startsWith("/catalogos/") || ruta.equals("/dispositivos/lecturas")
                     || ruta.startsWith("/archivos/") || ruta.equals("/auth/login");
             return publica ? null : base.resolve(req);
         };

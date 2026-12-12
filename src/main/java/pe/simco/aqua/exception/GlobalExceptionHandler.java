@@ -2,10 +2,12 @@ package pe.simco.aqua.exception;
 
 import static pe.simco.aqua.exception.CodigoError.*;
 
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.Arrays;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
@@ -72,7 +74,7 @@ public class GlobalExceptionHandler {
 
     /** Las restricciones de unicidad son la última defensa ante peticiones simultáneas. */
     @ExceptionHandler(DataIntegrityViolationException.class)
-    ResponseEntity<ErrorRespuesta> integridad(DataIntegrityViolationException e) {
+    ResponseEntity<?> integridad(DataIntegrityViolationException e) {
         String detalle = String.valueOf(e.getMostSpecificCause().getMessage());
         if (detalle.contains("uq_participante_dni")) {
             return responder(DNI_DUPLICADO, "Ya existe una inscripción con ese DNI en este evento.", "dni");
@@ -85,11 +87,17 @@ public class GlobalExceptionHandler {
             return responder(GPS_DISPOSITIVO_YA_ASIGNADO,
                     "Este dispositivo GPS ya está asignado a otro participante.", "dispositivoId");
         }
-        return inesperado(e);
+        return inesperado(e, null);
     }
 
     @ExceptionHandler(Exception.class)
-    ResponseEntity<ErrorRespuesta> inesperado(Exception e) {
+    ResponseEntity<?> inesperado(Exception e, HttpServletResponse respuesta) {
+        // Un stream SSE (tiempo real) ya no admite un JSON de error: si el cliente se cerró,
+        // no hay nada que responder y el error no es del servidor.
+        if (respuesta != null && respuesta.getContentType() != null && respuesta.getContentType().startsWith(MediaType.TEXT_EVENT_STREAM_VALUE)) {
+            log.debug("Stream de tiempo real cerrado: {}", e.getClass().getSimpleName());
+            return ResponseEntity.noContent().build();
+        }
         // Sin el mensaje de la excepción: puede contener datos personales.
         log.error("Error interno: {} en {}", e.getClass().getName(),
                 Arrays.stream(e.getStackTrace()).limit(12).toList());
